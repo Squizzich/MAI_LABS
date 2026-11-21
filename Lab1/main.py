@@ -3,6 +3,7 @@
 «Генерация растровых изображений в формате PGM P2 на Python»
 Корнилов Арсений Сергеевич М30-113БВ-26
 """
+import os
 
 from validation_user_input import (
     read_int,
@@ -107,6 +108,7 @@ def square_center_side(height, width, cx, cy, side, v_shape, v_bg, filename):
 
     save_file(filename=filename, image=image)
     print()
+    # file_to_txt(filename=filename, image=image)
 
 def nested_squares(height, width, cx, cy, side, N, d, v_start, v_end, v_bg, filename):
     print_image_info(
@@ -142,6 +144,7 @@ def nested_squares(height, width, cx, cy, side, N, d, v_start, v_end, v_bg, file
 
     save_file(filename=filename, image=image)
     print()
+    # file_to_txt(filename=filename, image=image)
 
 
 def line_segment(height, width, x0, y0, x1, y1, v_line, v_bg, filename):
@@ -169,20 +172,32 @@ def line_segment(height, width, x0, y0, x1, y1, v_line, v_bg, filename):
     dx = x1 - x0
     dy = abs(y1 - y0)
     y_step = 1 if y0 < y1 else -1
-    err = dx // 2
+    err = dx - 2 * dy
     y = y0
 
     for x in range(x0, x1 + 1):
         px, py = (y, x) if steep else (x, y)
         if 0 <= px < width and 0 <= py < height:
             image[py][px] = v_line
-        err -= dy
         if err < 0:
             y += y_step
-            err += dx
+            err += 2 * dx - 2 * dy
+        else:
+            err -= 2 * dy
 
     save_file(filename=filename, image=image)
     print()
+    # file_to_txt(filename=filename, image=image)
+
+def file_to_txt(filename, image):
+    # для наглядного вывода пикселей с цветами
+    base_text = os.path.splitext(filename)[0]
+    new_file = f"{base_text}.txt"
+
+    with open(new_file, "w") as file:
+        for row in image:
+            file.write(" ".join(map(str, row)) + "\n")
+    print(f"Сохранено: {new_file}")
 
 
 def circe_gradient(height, width, r, cx, cy, v_center, v_edge, v_bg, filename):
@@ -211,6 +226,7 @@ def circe_gradient(height, width, r, cx, cy, v_center, v_edge, v_bg, filename):
 
     save_file(filename=filename, image=image)
     print()
+    # file_to_txt(filename=filename, image=image)
 
 
 def main():
