@@ -1,5 +1,3 @@
-from ast import literal_eval
-
 from validation_user_input import (
     read_int,
     read_float,
@@ -65,8 +63,8 @@ def save_svg(filename, width, height, elements):
 def square_center_side():
     print("\n--- Квадрат по центру и стороне ---")
 
-    width = read_int("Ширина холста: ")
-    height = read_int("Высота холста: ")
+    width = read_int("Ширина изображения: ")
+    height = read_int("Высота изображения: ")
 
     cx = read_float("Центр cx: ", positive=False)
     cy = read_float("Центр cy: ", positive=False)
@@ -93,8 +91,8 @@ def nested_squares():
 
     print("\n--- Вложенные квадраты ---")
 
-    width = read_int("Ширина холста: ")
-    height = read_int("Высота холста: ")
+    width = read_int("Ширина изображения: ")
+    height = read_int("Высота изображения: ")
 
     cx = read_float("Центр cx: ", positive=False)
     cy = read_float("Центр cy: ", positive=False)
@@ -211,10 +209,10 @@ def draw_polyline(points, color, stroke_width, style):
     return element
 
 def polyline():
-    print("--- Ломаная линия по набору точек ---")
+    print("--- Ломаная линия ---")
 
-    width = read_int("Ширина холста: ")
-    height = read_int("Высота холста: ")
+    width = read_int("Ширина изображения: ")
+    height = read_int("Высота изображения: ")
 
     points = read_points()
     if points is None:
